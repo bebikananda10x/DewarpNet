@@ -6,6 +6,54 @@
 # DewarpNet 
 This repository contains the codes for [**DewarpNet**](https://www3.cs.stonybrook.edu/~cvl/projects/dewarpnet/storage/paper.pdf) training.
 
+### How to Run
+
+#### Environment Setup
+1. **Create a virtual environment** (recommended):
+   ```
+   python -m venv .venv
+   .\.venv\Scripts\activate  # Windows
+   source .venv/bin/activate  # Linux/Mac
+   ```
+
+2. **Install dependencies**:
+   ```
+   pip install -r requirements.txt
+   ```
+
+3. **Download pre-trained models**:
+   - Download the models from [this Google Drive link](https://drive.google.com/drive/folders/1yFiYBIkrY61IuRniiV4MLF3jyrNeVd2I?usp=sharing)
+   - Extract and place the model files (`unetnc_doc3d.pkl` and `dnetccnl_doc3d.pkl`) in the `./eval/models/` directory
+
+4. **Verify setup** (optional):
+   ```
+   python test_setup.py
+   ```
+   This script checks if all required dependencies are installed and model files exist.
+
+#### Dewarping Images
+1. **Single image dewarping**:
+   ```
+   python infer.py --wc_model_path ./eval/models/unetnc_doc3d.pkl --bm_model_path ./eval/models/dnetccnl_doc3d.pkl --img_path ./path/to/image/directory/ --out_path ./path/to/output/directory/ --show
+   ```
+   - `--img_path`: Directory containing input warped document images
+   - `--out_path`: Directory where dewarped images will be saved
+   - `--show`: Optional flag to display the original and dewarped images side by side
+   
+2. **Example: Dewarp a sample image**:
+   ```
+   python infer.py --wc_model_path ./eval/models/unetnc_doc3d.pkl --bm_model_path ./eval/models/dnetccnl_doc3d.pkl --img_path ./image/ --out_path ./eval/uw/ --show
+   ```
+
+3. **Batch processing**:
+   - Place multiple images in the input directory
+   - The script will process all images with .jpg, .JPG, or .png extensions
+
+#### Troubleshooting
+- If you encounter CUDA out-of-memory errors, the model will automatically fall back to CPU mode
+- For best results, input images should be high resolution and well-lit
+- The model works best on document images with visible text content
+
 ### Recent Updates
 - **[May, 2020]** Added evaluation images and an important note about Matlab SSIM.
 - **[Dec, 2020]** Added OCR evaluation details.
